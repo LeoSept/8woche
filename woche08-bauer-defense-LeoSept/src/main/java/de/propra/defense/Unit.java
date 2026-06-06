@@ -16,8 +16,8 @@ public class Unit {
 
   private final GamePanel game;
   private final UnitType type;
-  private int delay;
-  private double full = 0;
+  public int delay;
+  public double full = 0;
   private int row;
   private int col;
 
@@ -75,52 +75,14 @@ public class Unit {
   }
 
   public void act(Set<Unit> units) {
-    if (type == BUG1 || type == BUG2) {
-      Optional<Unit> nearestPlant =
-          units.stream().filter(Unit::isLivingPlant).min((o1, o2) -> distance(this, o1, o2));
-      if (nearestPlant.isPresent()) {
-        Unit plant = nearestPlant.get();
-        if (isNeighbor(plant, 1)) {
-          attack(plant);
-        }
-        else {
-          double decide = Math.random();
-          if (decide > 0.8) {
-            moveRandomly();
-          }
-          else {
-            moveTowards(plant);
-          }
-        }
-      }
-    }
-    if (type == FROG) {
-      Optional<Unit> nearest =
-          units.stream().filter(Unit::isLivingBug).min((o1, o2) -> distance(this, o1, o2));
-      if (nearest.isPresent()) {
-        Unit bug = nearest.get();
-        if (isNeighbor(bug, 1)) {
-          attack(bug);
-          full += 0.21;
-        }
-        else {
-          if (delay == (int)full) {
-            moveTowards(bug);
-            delay = 0;
-          }
-          else {
-            delay++;
-          }
-        }
-      }
-    }
+
   }
 
-  private void moveRandomly() {
+  public void moveRandomly() {
     placeUnit(randomWalk(row), randomWalk(col));
   }
 
-  private void moveTowards(Unit other) {
+  public void moveTowards(Unit other) {
     int nextrow = row;
     int nextcol = col;
     if (row < other.row) nextrow++;
@@ -137,7 +99,7 @@ public class Unit {
   }
 
 
-  private void attack(Unit other) {
+  public void attack(Unit other) {
     System.out
         .println(this.type + " hits " + other.type + " Remaining Hitpoints: " + other.hitpoints);
     other.hit(strength);
@@ -147,18 +109,18 @@ public class Unit {
     hitpoints -= strength;
   }
 
-  private boolean isNeighbor(Unit other, int dist) {
+  public boolean isNeighbor(Unit other, int dist) {
     return Math.abs(row - other.row) <= dist &&
         Math.abs(col - other.col) <= dist;
   }
 
-  private int distance(Unit me, Unit a, Unit b) {
+  public int distance(Unit me, Unit a, Unit b) {
     var d1 = distance(me, a);
     var d2 = distance(me, b);
     return Double.compare(d1, d2);
   }
 
-  private double distance(Unit me, Unit b) {
+  public double distance(Unit me, Unit b) {
     return Math.sqrt(square(me.row - b.row) + square(me.col - b.col));
   }
 
