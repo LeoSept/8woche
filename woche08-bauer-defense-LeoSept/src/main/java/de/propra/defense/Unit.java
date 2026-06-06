@@ -15,14 +15,14 @@ import java.util.Set;
 public class Unit {
 
   private final GamePanel game;
-  private final UnitType type;
+  public final UnitType type;
   public int delay;
   public double full = 0;
   private int row;
   private int col;
 
-  private int hitpoints;
-  private int strength;
+  public int hitpoints;
+  public int strength;
 
   public Unit(GamePanel game, UnitType type, int row, int col) {
     this.game = game;
@@ -32,13 +32,7 @@ public class Unit {
     this.hitpoints = 1;
     this.strength = 0;
     if (type == PLANT) hitpoints = 5;
-    if (type == BUG1 || type == BUG2) {
-      hitpoints = 10;
-      strength = 1;
-    }
-    if (type == FROG) {
-      strength = 2;
-    }
+
 
   }
 
@@ -64,10 +58,6 @@ public class Unit {
 
   public boolean isLivingPlant() {
     return type == PLANT && hitpoints > 0;
-  }
-
-  public boolean isLivingBug() {
-    return (type == BUG1 || type == BUG2) && hitpoints > 0;
   }
 
   public boolean isLivingEnemy() {

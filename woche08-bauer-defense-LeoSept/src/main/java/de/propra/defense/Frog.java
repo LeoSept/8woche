@@ -7,12 +7,17 @@ import java.util.Set;
 public class Frog extends Unit{
   public Frog(GamePanel game, UnitType type, int row, int col){
     super(game, type, row, col);
+    strength = 2;
+
   }
 
   @Override
   public void act(Set<Unit> units) {
-    Optional<Unit> nearest =
-        units.stream().filter(Unit::isLivingBug).min((o1, o2) -> distance(this, o1, o2));
+    Optional<Bug> nearest =
+        units.stream().filter(u -> u instanceof Bug)
+            .map(u -> (Bug) u)
+            .filter(Bug::isLivingBug)
+            .min((o1, o2) -> distance(this, o1, o2));
     if (nearest.isPresent()) {
       Unit bug = nearest.get();
       if (isNeighbor(bug, 1)) {

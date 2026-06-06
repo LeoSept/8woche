@@ -7,6 +7,12 @@ import java.util.Set;
 public class Bug extends Unit{
   public Bug(GamePanel game, UnitType type, int row, int col){
     super(game, type, row, col);
+    hitpoints = 10;
+    strength = 1;
+  }
+
+  public boolean isLivingBug(){
+    return hitpoints > 0;
   }
 
   @Override
