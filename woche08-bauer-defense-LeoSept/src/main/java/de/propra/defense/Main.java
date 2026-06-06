@@ -55,9 +55,8 @@ public class Main {
       sleep();
       checkGameEnd();
     }
-
-
   }
+
 
   private GamePanel setupGamePanel() {
     GamePanel window = new GamePanel("Bauer Defence");
@@ -79,18 +78,33 @@ public class Main {
     units.stream().filter(Unit::isAlive).forEach(u -> u.act(units));
   }
 
+
+
   private void checkGameEnd() {
-    long plantCount = units.stream().filter(Unit::isLivingPlant).count();
-    if (plantCount == 0) {
+    if(checkGameLost()) {
       System.out.println("Spiel verloren");
       running = false;
     }
-
-    long enemyCount = units.stream().filter(Unit::isLivingEnemy).count();
-    if (enemyCount == 0) {
+    if(checkGameWon()){
       System.out.println("Spiel gewonnen");
       running = false;
     }
+  }
+
+  private boolean checkGameWon() {
+    long enemyCount = units.stream().filter(Unit::isLivingEnemy).count();
+    if (enemyCount == 0) {
+      return true;
+    }
+    return false;
+  }
+
+  private boolean checkGameLost() {
+    long plantCount = units.stream().filter(Unit::isLivingPlant).count();
+    if (plantCount == 0) {
+      return true;
+    }
+    return false;
   }
 
   private void sleep() {
