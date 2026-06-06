@@ -53,7 +53,9 @@ public class Main {
       removeDeadUnits(window);
       window.repaint();
       sleep();
-      checkGameEnd();
+      if(checkGameEnd()){
+        running = false;
+      }
     }
   }
 
@@ -80,15 +82,16 @@ public class Main {
 
 
 
-  private void checkGameEnd() {
+  private boolean checkGameEnd() {
     if(checkGameLost()) {
       System.out.println("Spiel verloren");
-      running = false;
+      return true;
     }
     if(checkGameWon()){
       System.out.println("Spiel gewonnen");
-      running = false;
+      return true;
     }
+    return false;
   }
 
   private boolean checkGameWon() {
