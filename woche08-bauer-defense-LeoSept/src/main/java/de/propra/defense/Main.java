@@ -79,8 +79,10 @@ public class Main {
       removeDeadUnits(window);
       if(checkGameEnd()){
         running = false;
+
       }
     }
+    window.dispose();
     return checkGameWon();
   }
 
