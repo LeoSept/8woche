@@ -1,10 +1,14 @@
 package de.propra.defense;
 
+import static de.propra.defense.UnitType.BUG1;
+import static de.propra.defense.UnitType.BUG2;
+import static de.propra.defense.UnitType.CROW;
+
 import de.propra.defense.ui.GamePanel;
 import java.util.Optional;
 import java.util.Set;
 
-public class Bug extends Unit{
+public class Bug extends Unit implements Enemy{
   public Bug(GamePanel game, UnitType type, int row, int col){
     super(game, type, row, col);
     hitpoints = 10;
@@ -12,6 +16,11 @@ public class Bug extends Unit{
   }
 
   public boolean isLivingBug(){
+    return hitpoints > 0;
+  }
+
+  @Override
+  public boolean isLivingEnemy() {
     return hitpoints > 0;
   }
 

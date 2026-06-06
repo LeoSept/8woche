@@ -31,9 +31,6 @@ public class Unit {
     this.col = col;
     this.hitpoints = 1;
     this.strength = 0;
-    if (type == PLANT) hitpoints = 5;
-
-
   }
 
   public void placeUnit(int row, int col) {
@@ -50,18 +47,6 @@ public class Unit {
 
   public int getCol() {
     return col;
-  }
-
-  public boolean isStationary() {
-    return type == PLANT || type == SCARECROW;
-  }
-
-  public boolean isLivingPlant() {
-    return type == PLANT && hitpoints > 0;
-  }
-
-  public boolean isLivingEnemy() {
-    return (type == BUG1 || type == BUG2 || type == CROW) && hitpoints > 0;
   }
 
   public void act(Set<Unit> units) {

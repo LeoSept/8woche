@@ -121,7 +121,8 @@ public class Main {
   }
 
   private boolean checkGameWon() {
-    long enemyCount = units.stream().filter(Unit::isLivingEnemy).count();
+    long enemyCount = units.stream().filter(u -> u instanceof Enemy)
+        .map(u -> (Bug) u).count();
     if (enemyCount == 0) {
       return true;
     }
