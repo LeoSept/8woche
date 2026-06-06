@@ -1,0 +1,9 @@
+rootProject.name = '8woche'
+
+//vertiefendeAufgabe
+include ':bauerDefense'
+project(':bauerDefense').projectDir = file('woche08-bauer-defense-LeoSept')
+
+//1Leitfrage
+include ':1Leitfrage'
+project(':1Leitfrage').projectDir = file('1Leitfrage')

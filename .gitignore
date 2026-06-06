@@ -1,0 +1,26 @@
+# Gradle-spezifische Ordner und Dateien
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+build.gradle
+
+#sdkman
+*.sdkmanrc
+
+# Entwicklungsumgebungen (IDE)
+.idea/
+*.iml
+.settings/
+.project
+.classpath
+
+# Betriebssystem-Dateien
+Thumbs.db
+.DS_Store
+
+# Log-Dateien
+*.log
+
+#utility
+mise.toml
+repomix-output.xml
