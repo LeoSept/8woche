@@ -58,7 +58,31 @@ public class Main {
       }
     }
   }
+  public boolean testStartWon(){
+    GamePanel window = setupGamePanel();
 
+    units.addAll(List.of(
+        new Unit(window, FROG, 3, 6),
+        // new Unit(window, SCARECROW, 8, 4),
+        new Unit(window, BUG1, 9, 28),
+        new Unit(window, BUG2, 4, 22),
+        //  new Unit(window, CROW, 12, 26),
+        new Unit(window, PLANT, 12, 2),
+        new Unit(window, PLANT, 12, 3),
+        new Unit(window, PLANT, 13, 2),
+        new Unit(window, PLANT, 13, 3)));
+
+    initializePositions();
+
+    while (running) {
+      allUnitsAct();
+      removeDeadUnits(window);
+      if(checkGameEnd()){
+        running = false;
+      }
+    }
+    return checkGameWon();
+  }
 
   private GamePanel setupGamePanel() {
     GamePanel window = new GamePanel("Bauer Defence");
