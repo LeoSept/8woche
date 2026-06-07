@@ -33,13 +33,14 @@ public class Frog extends Unit implements CanAttack, CanMove{
   }
 
   public void setTarget(Set<Unit> units){
-    Optional<Bug> nearest =
-        units.stream().filter(u -> u instanceof Bug)
-            .map(u -> (Bug) u)
-            .filter(Bug::isLivingBug)
-            .min((o1, o2) -> distance(this, o1, o2));
+    Optional<Enemy> nearest =
+        units.stream().filter(u -> u instanceof Enemy)
+            .map(u -> (Enemy) u)
+            .filter(e -> e.isLivingEnemy())
+            .min((o1, o2) -> distance(this, o1.getEnemy(), o2.getEnemy()));
+
     if (nearest.isPresent()) {
-      target = nearest.get();
+      target = (Unit)nearest.get();
       return;
     }
 

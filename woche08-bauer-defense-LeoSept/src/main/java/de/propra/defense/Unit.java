@@ -55,9 +55,6 @@ public class Unit {
     return type == PLANT && hitpoints > 0;
   }
 
-  public boolean isLivingEnemy() {
-    return (type == BUG1 || type == BUG2 || type == CROW) && hitpoints > 0;
-  }
 
   public void act(Set<Unit> units) {
 

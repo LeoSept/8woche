@@ -5,8 +5,18 @@ import java.util.Optional;
 import java.util.Random;
 import java.util.Set;
 
-public class Bug extends Unit implements CanAttack, CanMove{
+public class Bug extends Unit implements CanAttack, CanMove, Enemy{
   private final Random random;
+
+  @Override
+  public Unit getEnemy() {
+    return this;
+  }
+
+  @Override
+  public boolean isLivingEnemy() {
+    return hitpoints > 0;
+  }
 
   public Bug(GamePanel game, UnitType type, int row, int col, Random random){
     super(game, type, row, col);
