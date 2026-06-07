@@ -35,4 +35,13 @@ public class Bug extends Unit{
       }
     }
   }
+  public void moveTowards(Unit other) {
+    int nextrow = row;
+    int nextcol = col;
+    if (row < other.row) nextrow++;
+    if (row > other.row) nextrow--;
+    if (col < other.col) nextcol++;
+    if (col > other.col) nextcol--;
+    placeUnit(nextrow, nextcol);
+  }
 }

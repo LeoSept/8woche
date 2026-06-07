@@ -36,10 +36,10 @@ public class Main {
     GamePanel window = setupGamePanel();
 
     units.addAll(List.of(
-        new Unit(window, FROG, 3, 6),
+        new Frog(window, FROG, 3, 6),
         // new Unit(window, SCARECROW, 8, 4),
-        new Unit(window, BUG1, 9, 28),
-        new Unit(window, BUG2, 4, 22),
+        new Bug(window, BUG1, 9, 28),
+        new Bug(window, BUG2, 4, 22),
         //  new Unit(window, CROW, 12, 26),
         new Unit(window, PLANT, 12, 2),
         new Unit(window, PLANT, 12, 3),

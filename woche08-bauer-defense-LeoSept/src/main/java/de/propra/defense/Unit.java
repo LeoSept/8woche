@@ -18,8 +18,8 @@ public class Unit {
   public final UnitType type;
   public int delay;
   public double full = 0;
-  private int row;
-  private int col;
+  public int row;
+  public int col;
 
   public int hitpoints;
   public int strength;
@@ -72,15 +72,7 @@ public class Unit {
     placeUnit(randomWalk(row), randomWalk(col));
   }
 
-  public void moveTowards(Unit other) {
-    int nextrow = row;
-    int nextcol = col;
-    if (row < other.row) nextrow++;
-    if (row > other.row) nextrow--;
-    if (col < other.col) nextcol++;
-    if (col > other.col) nextcol--;
-    placeUnit(nextrow, nextcol);
-  }
+
 
   private int randomWalk(int r) {
     if (Math.random() < 0.25) return r - 1;
