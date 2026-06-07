@@ -5,7 +5,7 @@ import java.util.Optional;
 import java.util.Random;
 import java.util.Set;
 
-public class Bug extends Unit{
+public class Bug extends Unit implements CanAttack, CanMove{
   private final Random random;
 
   public Bug(GamePanel game, UnitType type, int row, int col, Random random){
@@ -19,26 +19,60 @@ public class Bug extends Unit{
     return hitpoints > 0;
   }
 
+  public Unit target = null;
   @Override
-  public void act(Set<Unit> units) {
+  public Unit getTarget(){
+    return target;
+  }
+
+  @Override
+  public void setTarget(Set<Unit> units){
     Optional<Unit> nearestPlant =
         units.stream().filter(Unit::isLivingPlant).min((o1, o2) -> distance(this, o1, o2));
     if (nearestPlant.isPresent()) {
       Unit plant = nearestPlant.get();
-      if (isNeighbor(plant, 1)) {
-        attack(plant);
-      }
-      else {
-        double decide = random.nextDouble();
-        if (decide > 0.8) {
-          moveRandomly();
-        }
-        else {
-          moveTowards(plant);
-        }
-      }
+      target = plant;
+      return;
+    }
+    System.out.println("KEIN TARGET GEFUNDEN!");
+    target = null;
+  }
+  @Override
+  public void move(){
+    System.out.println("move bug");
+    double decide = random.nextDouble();
+    if (decide > 0.8) {
+      moveRandomly();
+    }
+    else {
+      moveTowards(target);
     }
   }
+
+  public boolean targetInRange(){
+    if(target == null){return false;}
+
+    return isNeighbor(target, 1);
+  }
+
+  @Override
+  public void attack(){
+
+    attack(target);
+  }
+
+  @Override
+  public void act(Set<Unit> units) {
+    double decide = random.nextDouble();
+    if (decide > 0.8) {
+      moveRandomly();
+    }
+    else {
+      moveTowards(target);
+    }
+  }
+
+
   public void moveTowards(Unit other) {
     int nextrow = row;
     int nextcol = col;

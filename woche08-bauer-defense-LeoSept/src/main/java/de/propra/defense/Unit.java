@@ -82,6 +82,7 @@ public class Unit {
 
 
   public void attack(Unit other) {
+    if(other == null){return;}
     System.out
         .println(this.type + " hits " + other.type + " Remaining Hitpoints: " + other.hitpoints);
     other.hit(strength);

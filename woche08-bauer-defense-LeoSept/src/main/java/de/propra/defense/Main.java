@@ -83,6 +83,7 @@ public class Main {
     return checkGameWon();
   }
 
+
   private GamePanel setupGamePanel() {
     GamePanel window = new GamePanel("Bauer Defence");
     window.setSize(W * TSZ, H * TSZ);
@@ -100,7 +101,33 @@ public class Main {
   }
 
   private void allUnitsAct() {
-    units.stream().filter(Unit::isAlive).forEach(u -> u.act(units));
+    HashSet<Unit> hasMoveLeft = new HashSet<>(this.units);
+
+    hasMoveLeft.stream().filter(u -> u instanceof CanAttack)
+        .map(u -> (CanAttack)u)
+        .forEach(ct -> ct.setTarget(units));
+
+    // 1. Angreifende Einheiten sammeln und danach entfernen
+    List<Unit> attacked = hasMoveLeft.stream()
+        .filter(u -> u instanceof CanAttack)
+        .map(u -> (CanAttack)u)
+        .filter(ca -> ca.targetInRange())
+        .peek(CanAttack::attack) // Führt die Attacke aus
+        .map(u -> (Unit)u)
+        .toList();
+    hasMoveLeft.removeAll(attacked);
+
+    // 2. Sich bewegende Einheiten sammeln und danach entfernen
+    List<Unit> moved = hasMoveLeft.stream()
+        .filter(u -> u instanceof CanMove)
+        .map(u -> (CanMove)u)
+        .peek(CanMove::move) // Führt die Bewegung aus
+        .map(u -> (Unit)u)
+        .toList();
+    hasMoveLeft.removeAll(moved);
+
+    // 3. Verbleibende lebendige Einheiten agieren lassen
+    hasMoveLeft.stream().filter(Unit::isAlive).forEach(u -> u.act(units));
   }
 
 
