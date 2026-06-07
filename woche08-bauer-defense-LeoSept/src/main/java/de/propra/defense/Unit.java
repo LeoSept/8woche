@@ -18,8 +18,8 @@ public class Unit {
   public final UnitType type;
   public int delay;
   public double full = 0;
-  private int row;
-  private int col;
+  public int row;
+  public int col;
 
   public int hitpoints;
   public int strength;
@@ -33,13 +33,6 @@ public class Unit {
     this.strength = 0;
   }
 
-  public void placeUnit(int row, int col) {
-    if (game.occupied(row, col)) return;
-    game.removeUnit(this.row, this.col);
-    game.placeUnit(type, row, col);
-    this.row = row;
-    this.col = col;
-  }
 
   public int getRow() {
     return row;
@@ -53,18 +46,18 @@ public class Unit {
 
   }
 
-  public void moveRandomly() {
-    placeUnit(randomWalk(row), randomWalk(col));
+  public void moveRandomly(PositionManager pm) {
+    pm.placeUnit(randomWalk(row), randomWalk(col), this);
   }
 
-  public void moveTowards(Unit other) {
+  public void moveTowards(PositionManager pm, Unit other) {
     int nextrow = row;
     int nextcol = col;
     if (row < other.row) nextrow++;
     if (row > other.row) nextrow--;
     if (col < other.col) nextcol++;
     if (col > other.col) nextcol--;
-    placeUnit(nextrow, nextcol);
+    pm.placeUnit(nextrow, nextcol, this);
   }
 
   private int randomWalk(int r) {

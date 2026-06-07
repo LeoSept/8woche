@@ -9,8 +9,11 @@ import java.util.Optional;
 import java.util.Set;
 
 public class Bug extends Unit implements Enemy{
-  public Bug(GamePanel game, UnitType type, int row, int col){
+  private final PositionManager positionManager;
+
+  public Bug(GamePanel game, UnitType type, int row, int col, PositionManager positionManager){
     super(game, type, row, col);
+    this.positionManager = positionManager;
     hitpoints = 10;
     strength = 1;
   }
@@ -26,8 +29,11 @@ public class Bug extends Unit implements Enemy{
 
   @Override
   public void act(Set<Unit> units) {
-    Optional<Unit> nearestPlant =
-        units.stream().filter(Unit::isLivingPlant).min((o1, o2) -> distance(this, o1, o2));
+    Optional<Plant> nearestPlant =
+        units.stream().filter(u -> u instanceof Plant)
+            .map(u -> (Plant) u)
+            .filter(Plant::isLivingPlant)
+            .min((o1, o2) -> distance(this, o1, o2));
     if (nearestPlant.isPresent()) {
       Unit plant = nearestPlant.get();
       if (isNeighbor(plant, 1)) {
@@ -36,10 +42,10 @@ public class Bug extends Unit implements Enemy{
       else {
         double decide = Math.random();
         if (decide > 0.8) {
-          moveRandomly();
+          moveRandomly(positionManager);
         }
         else {
-          moveTowards(plant);
+          moveTowards(positionManager, plant);
         }
       }
     }

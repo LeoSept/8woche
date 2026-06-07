@@ -27,26 +27,14 @@ public class Main {
 
   private boolean running = true;
 
-  public static void main(String[] args) {
+  static void main(String[] args) {
     Main main = new Main();
     main.start();
   }
 
   private void start() {
     GamePanel window = setupGamePanel();
-
-    units.addAll(List.of(
-        new Unit(window, FROG, 3, 6),
-        // new Unit(window, SCARECROW, 8, 4),
-        new Unit(window, BUG1, 9, 28),
-        new Unit(window, BUG2, 4, 22),
-        //  new Unit(window, CROW, 12, 26),
-        new Unit(window, PLANT, 12, 2),
-        new Unit(window, PLANT, 12, 3),
-        new Unit(window, PLANT, 13, 2),
-        new Unit(window, PLANT, 13, 3)));
-
-    initializePositions();
+    game1(window);
 
     while (running) {
       allUnitsAct();
@@ -60,19 +48,7 @@ public class Main {
   }
   public boolean testStartWon(){
     GamePanel window = setupGamePanel();
-
-    units.addAll(List.of(
-        new Frog(window, FROG, 3, 6),
-        // new Unit(window, SCARECROW, 8, 4),
-        new Bug(window, BUG1, 9, 28),
-        new Bug(window, BUG2, 4, 22),
-        //  new Unit(window, CROW, 12, 26),
-        new Unit(window, PLANT, 12, 2),
-        new Unit(window, PLANT, 12, 3),
-        new Unit(window, PLANT, 13, 2),
-        new Unit(window, PLANT, 13, 3)));
-
-    initializePositions();
+    game1(window);
 
     while (running) {
       allUnitsAct();
@@ -86,6 +62,23 @@ public class Main {
     return checkGameWon();
   }
 
+  private void game1(GamePanel window) {
+    PositionManager pm = new PositionManager(window);
+
+    units.addAll(List.of(
+        new Frog(window, FROG, 3, 6,pm),
+        // new Unit(window, SCARECROW, 8, 4),
+        new Bug(window, BUG1, 9, 28,pm),
+        new Bug(window, BUG2, 4, 22,pm),
+        //  new Unit(window, CROW, 12, 26),
+        new Unit(window, PLANT, 12, 2),
+        new Unit(window, PLANT, 12, 3),
+        new Unit(window, PLANT, 13, 2),
+        new Unit(window, PLANT, 13, 3)));
+
+    initializePositions(pm);
+  }
+
   private GamePanel setupGamePanel() {
     GamePanel window = new GamePanel("Bauer Defence");
     window.setSize(W * TSZ, H * TSZ);
@@ -96,9 +89,9 @@ public class Main {
     return window;
   }
 
-  private void initializePositions() {
+  private void initializePositions(PositionManager pm) {
     for (Unit unit : units) {
-      unit.placeUnit(unit.getRow(), unit.getCol());
+      pm.placeUnit(unit.getRow(), unit.getCol(), unit);
     }
   }
 
@@ -122,19 +115,16 @@ public class Main {
 
   private boolean checkGameWon() {
     long enemyCount = units.stream().filter(u -> u instanceof Enemy)
-        .map(u -> (Bug) u).count();
-    if (enemyCount == 0) {
-      return true;
-    }
-    return false;
+        .map(u -> (Bug) u)
+        .count();
+    return enemyCount == 0;
   }
 
   private boolean checkGameLost() {
-    long plantCount = units.stream().filter(Unit::isLivingPlant).count();
-    if (plantCount == 0) {
-      return true;
-    }
-    return false;
+    long plantCount = units.stream().filter(u -> u instanceof Plant)
+        .map(u -> (Plant) u)
+        .filter(Plant::isLivingPlant).count();
+    return plantCount == 0;
   }
 
   private void sleep() {
