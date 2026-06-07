@@ -25,13 +25,13 @@ public class Frog extends Unit implements CanAttack, CanMove{
     if (col > other.col) nextcol--;
     placeUnit(nextrow, nextcol);
   }
+
   public Unit target = null;
-  @Override
+
   public Unit getTarget(){
     return target;
   }
 
-  @Override
   public void setTarget(Set<Unit> units){
     Optional<Bug> nearest =
         units.stream().filter(u -> u instanceof Bug)
@@ -46,7 +46,7 @@ public class Frog extends Unit implements CanAttack, CanMove{
     System.out.println("KEIN TARGET GEFUNDEN! SOLLTE NICHT PASSIEREN");
     target = null;
   }
-  @Override
+
   public void move(){
     System.out.println("move frog");
     if (delay == (int)full) {
@@ -64,7 +64,6 @@ public class Frog extends Unit implements CanAttack, CanMove{
     return isNeighbor(target, 1);
   }
 
-  @Override
   public void attack(){
 
     attack(target);

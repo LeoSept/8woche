@@ -58,10 +58,10 @@ public class Main {
         new Bug(window, BUG1, 9, 28, random),
         new Bug(window, BUG2, 4, 22, random),
         //  new Unit(window, CROW, 12, 26),
-        new Unit(window, PLANT, 12, 2),
-        new Unit(window, PLANT, 12, 3),
-        new Unit(window, PLANT, 13, 2),
-        new Unit(window, PLANT, 13, 3)));
+        new Plant(window, PLANT, 12, 2),
+        new Plant(window, PLANT, 12, 3),
+        new Plant(window, PLANT, 13, 2),
+        new Plant(window, PLANT, 13, 3)));
   }
 
   public boolean testStartWon(){

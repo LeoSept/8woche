@@ -31,7 +31,6 @@ public class Unit {
     this.col = col;
     this.hitpoints = 1;
     this.strength = 0;
-    if (type == PLANT) hitpoints = 5;
 
 
   }
@@ -50,10 +49,6 @@ public class Unit {
 
   public int getCol() {
     return col;
-  }
-
-  public boolean isStationary() {
-    return type == PLANT || type == SCARECROW;
   }
 
   public boolean isLivingPlant() {
@@ -83,8 +78,7 @@ public class Unit {
 
   public void attack(Unit other) {
     if(other == null){return;}
-    System.out
-        .println(this.type + " hits " + other.type + " Remaining Hitpoints: " + other.hitpoints);
+    System.out.println(this.type + " hits " + other.type + " Remaining Hitpoints: " + other.hitpoints);
     other.hit(strength);
   }
 
