@@ -2,11 +2,15 @@ package de.propra.defense;
 
 import de.propra.defense.ui.GamePanel;
 import java.util.Optional;
+import java.util.Random;
 import java.util.Set;
 
 public class Bug extends Unit{
-  public Bug(GamePanel game, UnitType type, int row, int col){
+  private final Random random;
+
+  public Bug(GamePanel game, UnitType type, int row, int col, Random random){
     super(game, type, row, col);
+    this.random = random;
     hitpoints = 10;
     strength = 1;
   }
@@ -25,7 +29,7 @@ public class Bug extends Unit{
         attack(plant);
       }
       else {
-        double decide = Math.random();
+        double decide = random.nextDouble();
         if (decide > 0.8) {
           moveRandomly();
         }

@@ -21,7 +21,6 @@ import javax.swing.JFrame;
 
 public class Main {
 
-  Random random = new Random();
 
   private Set<Unit> units = new HashSet<>();
 
@@ -35,16 +34,7 @@ public class Main {
   private void start() {
     GamePanel window = setupGamePanel();
 
-    units.addAll(List.of(
-        new Frog(window, FROG, 3, 6),
-        // new Unit(window, SCARECROW, 8, 4),
-        new Bug(window, BUG1, 9, 28),
-        new Bug(window, BUG2, 4, 22),
-        //  new Unit(window, CROW, 12, 26),
-        new Unit(window, PLANT, 12, 2),
-        new Unit(window, PLANT, 12, 3),
-        new Unit(window, PLANT, 13, 2),
-        new Unit(window, PLANT, 13, 3)));
+    initUnits(window);
 
     initializePositions();
 
@@ -58,19 +48,26 @@ public class Main {
       }
     }
   }
-  public boolean testStartWon(){
-    GamePanel window = setupGamePanel();
 
+  private void initUnits(GamePanel window) {
+    Random random = new Random();
+    random.setSeed(123456789);
     units.addAll(List.of(
         new Frog(window, FROG, 3, 6),
         // new Unit(window, SCARECROW, 8, 4),
-        new Bug(window, BUG1, 9, 28),
-        new Bug(window, BUG2, 4, 22),
+        new Bug(window, BUG1, 9, 28, random),
+        new Bug(window, BUG2, 4, 22, random),
         //  new Unit(window, CROW, 12, 26),
         new Unit(window, PLANT, 12, 2),
         new Unit(window, PLANT, 12, 3),
         new Unit(window, PLANT, 13, 2),
         new Unit(window, PLANT, 13, 3)));
+  }
+
+  public boolean testStartWon(){
+    GamePanel window = setupGamePanel();
+
+    initUnits(window);
 
     initializePositions();
 
