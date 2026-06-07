@@ -26,8 +26,10 @@ public class Bug extends Unit implements Enemy{
 
   @Override
   public void act(Set<Unit> units) {
-    Optional<Unit> nearestPlant =
-        units.stream().filter(Unit::isLivingPlant).min((o1, o2) -> distance(this, o1, o2));
+    Optional<Plant> nearestPlant =
+        units.stream().filter(u -> u instanceof Plant)
+            .map(u -> (Plant) u)
+            .filter(Plant::isLivingPlant).min((o1, o2) -> distance(this, o1, o2));
     if (nearestPlant.isPresent()) {
       Unit plant = nearestPlant.get();
       if (isNeighbor(plant, 1)) {
