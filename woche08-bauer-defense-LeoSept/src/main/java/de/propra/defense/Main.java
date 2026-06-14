@@ -5,6 +5,7 @@ import static de.propra.defense.UnitType.BUG2;
 import static de.propra.defense.UnitType.CROW;
 import static de.propra.defense.UnitType.FROG;
 import static de.propra.defense.UnitType.PLANT;
+import static de.propra.defense.UnitType.SCARECROW;
 import static de.propra.defense.ui.GamePanel.H;
 import static de.propra.defense.ui.GamePanel.TSZ;
 import static de.propra.defense.ui.GamePanel.W;
@@ -63,6 +64,9 @@ public class Main {
         new Plant( PLANT, 12, 3),
         new Plant( PLANT, 13, 2),
         new Plant( PLANT, 13, 3),
+        new Scarecrow(SCARECROW, 8, 4),
+        new Scarecrow(SCARECROW, 6, 10),
+
         new Crow( CROW, 4, 22, random)));
   }
 
@@ -117,6 +121,10 @@ public class Main {
 
   private void allUnitsAct(GamePanel game) {
     HashSet<Unit> hasMoveLeft = new HashSet<>(this.units);
+
+    hasMoveLeft.stream().filter(u -> u instanceof IsScared)
+        .map(u -> (IsScared)u)
+        .forEach(ct -> ct.setScaredOf(units));
 
     hasMoveLeft.stream().filter(u -> u instanceof CanAttack)
         .map(u -> (CanAttack)u)

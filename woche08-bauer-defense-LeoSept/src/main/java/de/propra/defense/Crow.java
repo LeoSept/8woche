@@ -4,10 +4,11 @@ import java.util.Optional;
 import java.util.Random;
 import java.util.Set;
 
-public class Crow extends Unit implements Enemy, CanAttack, CanMove{
+public class Crow extends Unit implements Enemy, CanAttack, CanMove, IsScared{
 
   private final Random random;
   private Unit target;
+  private Unit scaredOf;
 
   public Crow(UnitType type, int row, int col, Random random) {
     super(type, row, col);
@@ -52,16 +53,15 @@ public class Crow extends Unit implements Enemy, CanAttack, CanMove{
   @Override
   public Coordinates move() {
     System.out.println("move crow");
+    return calculateNextPosition();
+  }
+
+  private Coordinates calculateNextPosition(){
     double decide = random.nextDouble();
     if (decide > 0.8) {
       return calculateRandomMove();
     }
-    else {
-      return calculateNextPosition();
-    }
-  }
 
-  private Coordinates calculateNextPosition(){
     if(target == null){return calculateRandomMove();}
     int nextrow = row;
     int nextcol = col;
@@ -69,8 +69,17 @@ public class Crow extends Unit implements Enemy, CanAttack, CanMove{
     if (row > target.row) nextrow = nextrow -2;
     if (col < target.col) nextcol = nextcol +2;
     if (col > target.col) nextcol = nextcol -2;
+
+
+    if(scaredOf != null) {
+      if (isNeighbor(scaredOf, 10)) {
+        return new Coordinates(row, col);
+      }
+    }
+
     return new Coordinates(nextrow, nextcol);
   }
+
 
   @Override
   public boolean isLivingEnemy() {
@@ -80,5 +89,21 @@ public class Crow extends Unit implements Enemy, CanAttack, CanMove{
   @Override
   public Unit getEnemy() {
     return this;
+  }
+
+  @Override
+  public void setScaredOf(Set<Unit> units) {
+    Optional<Unit> nearestScarecrow =
+        units.stream()
+            .filter(u -> u instanceof Scarecrow)
+            .filter(p -> p.isAlive())
+            .min((o1, o2) -> distance(this, o1, o2));
+    if (nearestScarecrow.isPresent()) {
+      Unit scarecrow = nearestScarecrow.get();
+      scaredOf = scarecrow;
+      return;
+    }
+    System.out.println("KEIN TARGET GEFUNDEN!");
+    scaredOf = null;
   }
 }
