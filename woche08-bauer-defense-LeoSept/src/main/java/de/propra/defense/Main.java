@@ -2,6 +2,7 @@ package de.propra.defense;
 
 import static de.propra.defense.UnitType.BUG1;
 import static de.propra.defense.UnitType.BUG2;
+import static de.propra.defense.UnitType.CROW;
 import static de.propra.defense.UnitType.FROG;
 import static de.propra.defense.UnitType.PLANT;
 import static de.propra.defense.ui.GamePanel.H;
@@ -61,7 +62,8 @@ public class Main {
         new Plant( PLANT, 12, 2),
         new Plant( PLANT, 12, 3),
         new Plant( PLANT, 13, 2),
-        new Plant( PLANT, 13, 3)));
+        new Plant( PLANT, 13, 3),
+        new Crow( CROW, 4, 22, random)));
   }
 
   public boolean testStartWon(){
@@ -101,11 +103,16 @@ public class Main {
   }
 
   public void placeUnit(Coordinates c, Unit unit, GamePanel game) {
+    if (invalidCoordinates(c)) return;
     if (game.occupied(c.row(), c.col()))return;
     game.removeUnit(unit.row, unit.col);
     game.placeUnit(unit.type, c.row(), c.col());
     unit.row = c.row();
     unit.col = c.col();
+  }
+
+  private static boolean invalidCoordinates(Coordinates c) {
+    return c.row() < 0 || c.row() >= H || c.col() < 0 || c.col() >= W;
   }
 
   private void allUnitsAct(GamePanel game) {
