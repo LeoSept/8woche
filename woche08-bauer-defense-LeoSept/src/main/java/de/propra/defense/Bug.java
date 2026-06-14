@@ -48,14 +48,14 @@ public class Bug extends Unit implements CanAttack, CanMove, Enemy{
     target = null;
   }
   @Override
-  public void move(){
+  public Coordinates move(){
     System.out.println("move bug");
     double decide = random.nextDouble();
     if (decide > 0.8) {
-      moveRandomly();
+      return calculateRandomMove();
     }
     else {
-      moveTowards(target);
+      return calculateNextPosition();
     }
   }
 
@@ -71,25 +71,15 @@ public class Bug extends Unit implements CanAttack, CanMove, Enemy{
     attack(target);
   }
 
-  @Override
-  public void act(Set<Unit> units) {
-    double decide = random.nextDouble();
-    if (decide > 0.8) {
-      moveRandomly();
-    }
-    else {
-      moveTowards(target);
-    }
-  }
 
-
-  public void moveTowards(Unit other) {
+  public Coordinates calculateNextPosition() {
+    if(target == null){return calculateRandomMove();}
     int nextrow = row;
     int nextcol = col;
-    if (row < other.row) nextrow++;
-    if (row > other.row) nextrow--;
-    if (col < other.col) nextcol++;
-    if (col > other.col) nextcol--;
-    placeUnit(nextrow, nextcol);
+    if (row < target.row) nextrow++;
+    if (row > target.row) nextrow--;
+    if (col < target.col) nextcol++;
+    if (col > target.col) nextcol--;
+    return new Coordinates(nextrow, nextcol);
   }
 }

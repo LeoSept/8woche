@@ -1,15 +1,9 @@
 package de.propra.defense;
 
-import static de.propra.defense.UnitType.BUG1;
-import static de.propra.defense.UnitType.BUG2;
-import static de.propra.defense.UnitType.CROW;
-import static de.propra.defense.UnitType.FROG;
 import static de.propra.defense.UnitType.PLANT;
-import static de.propra.defense.UnitType.SCARECROW;
 
 
 import de.propra.defense.ui.GamePanel;
-import java.util.Optional;
 import java.util.Set;
 
 public class Unit {
@@ -35,13 +29,8 @@ public class Unit {
 
   }
 
-  public void placeUnit(int row, int col) {
-    if (game.occupied(row, col)) return;
-    game.removeUnit(this.row, this.col);
-    game.placeUnit(type, row, col);
-    this.row = row;
-    this.col = col;
-  }
+
+
 
   public int getRow() {
     return row;
@@ -60,8 +49,8 @@ public class Unit {
 
   }
 
-  public void moveRandomly() {
-    placeUnit(randomWalk(row), randomWalk(col));
+  public Coordinates calculateRandomMove() {
+    return new Coordinates(randomWalk(row), randomWalk(col));
   }
 
 

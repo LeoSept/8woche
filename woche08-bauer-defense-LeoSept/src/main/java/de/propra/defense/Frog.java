@@ -16,14 +16,15 @@ public class Frog extends Unit implements CanAttack, CanMove{
   }
 
 
-  public void moveTowards(Unit other) {
+  public Coordinates calculateNextPosition() {
+    if (target == null) return new Coordinates(row, col);
     int nextrow = row;
     int nextcol = col;
-    if (row < other.row) nextrow++;
-    if (row > other.row) nextrow--;
-    if (col < other.col) nextcol++;
-    if (col > other.col) nextcol--;
-    placeUnit(nextrow, nextcol);
+    if (row < target.row) nextrow++;
+    if (row > target.row) nextrow--;
+    if (col < target.col) nextcol++;
+    if (col > target.col) nextcol--;
+    return new Coordinates(nextrow, nextcol);
   }
 
   public Unit target = null;
@@ -48,15 +49,19 @@ public class Frog extends Unit implements CanAttack, CanMove{
     target = null;
   }
 
-  public void move(){
+  public Coordinates move(){
     System.out.println("move frog");
     if (delay == (int)full) {
-      moveTowards(target);
       delay = 0;
+      return calculateNextPosition();
+
     }
+
     else {
       delay++;
+      return new Coordinates(row,col);
     }
+
   }
 
   public boolean targetInRange(){

@@ -36,10 +36,10 @@ public class Main {
 
     initUnits(window);
 
-    initializePositions();
+    initializePositions(window);
 
     while (running) {
-      allUnitsAct();
+      allUnitsAct(window);
       removeDeadUnits(window);
       window.repaint();
       sleep();
@@ -69,10 +69,10 @@ public class Main {
 
     initUnits(window);
 
-    initializePositions();
+    initializePositions(window);
 
     while (running) {
-      allUnitsAct();
+      allUnitsAct(window);
       removeDeadUnits(window);
       if(checkGameEnd()){
         running = false;
@@ -94,13 +94,21 @@ public class Main {
     return window;
   }
 
-  private void initializePositions() {
+  private void initializePositions(GamePanel game) {
     for (Unit unit : units) {
-      unit.placeUnit(unit.getRow(), unit.getCol());
+      placeUnit(new Coordinates(unit.getRow(),unit.getCol()), unit, game);
     }
   }
 
-  private void allUnitsAct() {
+  public void placeUnit(Coordinates c, Unit unit, GamePanel game) {
+    if (game.occupied(c.row(), c.col()))return;
+    game.removeUnit(unit.row, unit.col);
+    game.placeUnit(unit.type, c.row(), c.col());
+    unit.row = c.row();
+    unit.col = c.col();
+  }
+
+  private void allUnitsAct(GamePanel game) {
     HashSet<Unit> hasMoveLeft = new HashSet<>(this.units);
 
     hasMoveLeft.stream().filter(u -> u instanceof CanAttack)
@@ -120,9 +128,10 @@ public class Main {
     // 2. Sich bewegende Einheiten sammeln und danach entfernen
     List<Unit> moved = hasMoveLeft.stream()
         .filter(u -> u instanceof CanMove)
-        .map(u -> (CanMove)u)
-        .peek(CanMove::move) // Führt die Bewegung aus
-        .map(u -> (Unit)u)
+        .peek(u -> {
+          CanMove moveable = (CanMove) u;
+          placeUnit(moveable.move(), u, game); // u ist Unit, moveable ist CanMove
+        })
         .toList();
     hasMoveLeft.removeAll(moved);
 
