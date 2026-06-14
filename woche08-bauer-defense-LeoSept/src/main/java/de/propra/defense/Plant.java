@@ -5,8 +5,8 @@ import java.util.Random;
 
 public class Plant extends Unit implements isStationary, Friend{
 
-  public Plant(GamePanel game, UnitType type, int row, int col){
-    super(game, type, row, col);
+  public Plant(UnitType type, int row, int col){
+    super(type, row, col);
     hitpoints = 5;
   }
 

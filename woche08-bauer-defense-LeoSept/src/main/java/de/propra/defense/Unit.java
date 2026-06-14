@@ -8,7 +8,6 @@ import java.util.Set;
 
 public class Unit {
 
-  private final GamePanel game;
   public final UnitType type;
   public int delay;
   public double full = 0;
@@ -18,8 +17,7 @@ public class Unit {
   public int hitpoints;
   public int strength;
 
-  public Unit(GamePanel game, UnitType type, int row, int col) {
-    this.game = game;
+  public Unit(UnitType type, int row, int col) {
     this.type = type;
     this.row = row;
     this.col = col;

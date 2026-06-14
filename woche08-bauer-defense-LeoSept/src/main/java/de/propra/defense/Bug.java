@@ -18,8 +18,8 @@ public class Bug extends Unit implements CanAttack, CanMove, Enemy{
     return hitpoints > 0;
   }
 
-  public Bug(GamePanel game, UnitType type, int row, int col, Random random){
-    super(game, type, row, col);
+  public Bug(UnitType type, int row, int col, Random random){
+    super(type, row, col);
     this.random = random;
     hitpoints = 10;
     strength = 1;

@@ -53,15 +53,15 @@ public class Main {
     Random random = new Random();
     random.setSeed(123456789);
     units.addAll(List.of(
-        new Frog(window, FROG, 3, 6),
+        new Frog( FROG, 3, 6),
         // new Unit(window, SCARECROW, 8, 4),
-        new Bug(window, BUG1, 9, 28, random),
-        new Bug(window, BUG2, 4, 22, random),
+        new Bug( BUG1, 9, 28, random),
+        new Bug( BUG2, 4, 22, random),
         //  new Unit(window, CROW, 12, 26),
-        new Plant(window, PLANT, 12, 2),
-        new Plant(window, PLANT, 12, 3),
-        new Plant(window, PLANT, 13, 2),
-        new Plant(window, PLANT, 13, 3)));
+        new Plant( PLANT, 12, 2),
+        new Plant( PLANT, 12, 3),
+        new Plant( PLANT, 13, 2),
+        new Plant( PLANT, 13, 3)));
   }
 
   public boolean testStartWon(){

@@ -10,8 +10,8 @@ public class Frog extends Unit implements CanAttack, CanMove, Friend{
     return super.isAlive();
   }
 
-  public Frog(GamePanel game, UnitType type, int row, int col){
-    super(game, type, row, col);
+  public Frog( UnitType type, int row, int col){
+    super( type, row, col);
     strength = 2;
 
   }
