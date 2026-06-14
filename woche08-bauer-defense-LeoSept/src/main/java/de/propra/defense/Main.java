@@ -165,7 +165,10 @@ public class Main {
   }
 
   private boolean checkGameLost() {
-    long plantCount = units.stream().filter(Unit::isLivingPlant).count();
+    long plantCount = units.stream()
+        .filter(u -> u instanceof Plant)
+        .filter(p -> p.isAlive())
+        .count();
     if (plantCount == 0) {
       return true;
     }

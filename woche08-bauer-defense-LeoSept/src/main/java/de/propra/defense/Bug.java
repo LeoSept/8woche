@@ -38,7 +38,10 @@ public class Bug extends Unit implements CanAttack, CanMove, Enemy{
   @Override
   public void setTarget(Set<Unit> units){
     Optional<Unit> nearestPlant =
-        units.stream().filter(Unit::isLivingPlant).min((o1, o2) -> distance(this, o1, o2));
+        units.stream()
+            .filter(u -> u instanceof Plant)
+            .filter(p -> p.isAlive())
+            .min((o1, o2) -> distance(this, o1, o2));
     if (nearestPlant.isPresent()) {
       Unit plant = nearestPlant.get();
       target = plant;

@@ -4,16 +4,18 @@ import de.propra.defense.ui.GamePanel;
 import java.util.Optional;
 import java.util.Set;
 
-public class Frog extends Unit implements CanAttack, CanMove{
+public class Frog extends Unit implements CanAttack, CanMove, Friend{
+  @Override
+  public boolean isAlive() {
+    return super.isAlive();
+  }
+
   public Frog(GamePanel game, UnitType type, int row, int col){
     super(game, type, row, col);
     strength = 2;
 
   }
 
-  @Override
-  public void act(Set<Unit> units) {
-  }
 
 
   public Coordinates calculateNextPosition() {

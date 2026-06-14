@@ -40,9 +40,6 @@ public class Unit {
     return col;
   }
 
-  public boolean isLivingPlant() {
-    return type == PLANT && hitpoints > 0;
-  }
 
 
   public void act(Set<Unit> units) {
